@@ -1,9 +1,13 @@
 """数据库连接、初始化、种子数据"""
 
+import os
 import sqlite3
 from contextlib import contextmanager
 from werkzeug.security import generate_password_hash
 from config import DATABASE, DEFAULT_USERNAME, DEFAULT_PASSWORD
+
+# 确保数据库所在目录存在
+os.makedirs(os.path.dirname(DATABASE), exist_ok=True)
 
 
 @contextmanager
