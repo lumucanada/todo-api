@@ -15,4 +15,5 @@ ENV TODO_DATABASE=/app/data/todo.db
 
 EXPOSE 5000
 
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "60", "app:app"]
+# Railway 会注入 PORT 环境变量
+CMD gunicorn --bind 0.0.0.0:${PORT:-5000} --workers 2 --timeout 60 app:app
