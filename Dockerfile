@@ -10,6 +10,7 @@ WORKDIR /app
 
 # 从 builder 复制已安装的依赖
 COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=builder /usr/local/bin/gunicorn /usr/local/bin/gunicorn
 
 # 复制源码
 COPY . .
