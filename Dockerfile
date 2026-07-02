@@ -14,8 +14,7 @@ COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/pytho
 # 复制源码
 COPY . .
 
-# 数据持久化
-VOLUME ["/app/data"]
+# 数据持久化: Railway 部署时在 Dashboard → Settings → Volumes 添加 /app/data
 ENV TODO_DATABASE=/app/data/todo.db
 
 # 暴露端口
